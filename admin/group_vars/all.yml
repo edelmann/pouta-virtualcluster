@@ -28,4 +28,4 @@ project: dojkim
 network: dojkim
 
 
-openstackrc: ~/alice/alice-tron/admin/edelmann-openrc.sh
+openstackrc: PATH/TO/OPENRC.SH
