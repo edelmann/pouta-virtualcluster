@@ -14,13 +14,13 @@ relations. It runs directly against OpenStack Python API.
 
 Currently poutacluster can provision:
 
-* A cluster suitable for ALICE computing on top of CentOS witth one frontend and N compute nodes
+* A cluster suitable for ALICE computing on top of AlmaLinux with one frontend and N compute nodes
 
   - frontend and compute nodes can have different images, flavors and keys
   - frontend has a public IP
   - there can be a volume for local persistent data
   - frontend has a separate shared volume, exported with NFS to the worker nodes from */mnt/shared_data*
-  - GridEngine for batch processing
+  - SLURM for batch processing
 
 How it works
 ============
@@ -48,9 +48,7 @@ Provisioning VMs for cluster goes roughly like this:
       + alice-node02
       + ...
 
-  - VMs are launched from the specified image with specified flavor. They are placed in an OpenStack server group with
-    anti-affinity policy to distribute them on separate hosts for better
-    fault tolerance. (the latter sentecne isn'nt true right now)
+  - VMs are launched from the specified image with specified flavor.
   - volumes are created or reused and attached
   - template security groups are created if these don't exist already
 
@@ -162,15 +160,6 @@ Log in to the admin node, source the openrc.sh and start deploying the cluster:
 Some usefull stuff:
 -------------------
 
-Check uptime on all the hosts on cluster frontend::
-
-    pdsh -w mycluster-node[01-04] uptime
-
-Reboot the nodes::
-
-    sudo pdsh -w mycluster-node[01-04] reboot
-
-
 * If a node becomes unaccessible:
 
   1. Reboot the node::
@@ -179,11 +168,6 @@ Reboot the nodes::
        openstack server reboot <ID>
 
      and wait for a few minutes.
-
-     You may have to log in and (re-)start the sge_execd raemon::
-
-      sudo /etc/init.d/sge_execd status
-      sudo /etc/init.d/sge_execd start  # if down
 
   2. If rebooting didn't help remove the node and create a new one::
 
