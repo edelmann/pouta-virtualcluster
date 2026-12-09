@@ -40,15 +40,15 @@
   - name: Create a .globus dir
     file: dest=~/.globus state=directory
 
-  - name: copy the certificate
-    copy:
-      src=templates/{{ item }}
-      dest=~/.globus/{{ item }}
-      mode=600
-      owner={{ remoteuser }}
-    with_items:
-      - usercert.pem
-      - userkey.pem
+#  - name: copy the certificate
+#    copy:
+#      src=templates/{{ item }}
+#      dest=~/.globus/{{ item }}
+#      mode=600
+#      owner={{ remoteuser }}
+#    with_items:
+#      - usercert.pem
+#      - userkey.pem
 
 #  - name: Copy .gitconfig
 #    copy: src=~/.gitconfig dest=~/.gitconfig
