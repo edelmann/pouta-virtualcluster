@@ -1,7 +1,7 @@
 
 Alice-tron lives on pouta.csc.fi (https://docs.csc.fi/cloud/pouta/). It consists of
 
-* One admin node called 'admin', 86.50.168.144
+* One admin node called 'admin', 86.50.168.144.  Also serves as a squid proxy for CVMFS.
 
 * One cluster front-end node called alice-tron, 86.50.169.219
 
