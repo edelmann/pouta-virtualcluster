@@ -6,8 +6,7 @@ Alice-tron lives on pouta.csc.fi (https://docs.csc.fi/cloud/pouta/). It consists
 * One cluster front-end node called alice-tron, 86.50.169.219
 
 * A number number of worker nodes called alice-nodeXX , where XX is a two digit number
-
-* Currently (2026-11-12) theres 11 worker nodes
+    * Currently (2026-11-12) theres 11 worker nodes
 
 All nodes currently uses Almalinux.  The default user created by Pouta on all
 of the nodes is therefore also called 'almalinux'.
@@ -21,7 +20,7 @@ Logging in
   ssh almalinux@86.50.168.144
 
 
-* Log in to the cluster front-end or workr nodes:
+* Log in to the cluster front-end or worker nodes:
 
   1. Log in to the admin node 
 
