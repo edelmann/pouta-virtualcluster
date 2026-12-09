@@ -1,16 +1,18 @@
 
 Alice-tron lives on pouta.csc.fi (https://docs.csc.fi/cloud/pouta/). It consists of
 
-* One admin node called 'admin', 86.50.168.144
+* One admin node called 'admin', 86.50.168.144.  Also serves as a squid proxy for CVMFS.
 
 * One cluster front-end node called alice-tron, 86.50.169.219
 
 * A number number of worker nodes called alice-nodeXX , where XX is a two digit number
-
-* Currently (2026-11-12) theres 11 worker nodes
+    * Currently (2026-11-12) theres 11 worker nodes
 
 All nodes currently uses Almalinux.  The default user created by Pouta on all
 of the nodes is therefore also called 'almalinux'.
+
+For the time being, only IPv4 is supported. In the future, once IPv6 is
+supported by cPouta, it should be enabled also on alice-tron.
 
 
 Logging in
@@ -21,7 +23,7 @@ Logging in
   ssh almalinux@86.50.168.144
 
 
-* Log in to the cluster front-end or workr nodes:
+* Log in to the cluster front-end or worker nodes:
 
   1. Log in to the admin node 
 
@@ -67,6 +69,12 @@ If nodes can't be created, because the project's limits on instances, VCPUs or
 RAM is too limited, end an email to servicedesk@csc.fi, asking for raised
 limits
   
+If adding  the nodes failed, you may need to remove the failed nodes, and try
+again.  However, often, if the failure happened during running the 'site'
+ansible playbook, just running that by hand, once you have fixed the issue that
+caused the problem, might be enough:
+
+  ansible-playbook ../ansible/playbooks/site.yml -i ansible-hosts -f 32
 
 
 Removing nodes:
