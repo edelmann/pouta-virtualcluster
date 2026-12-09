@@ -15,7 +15,7 @@
   - name: Create swapfile
     command: fallocate -l {{ swapsize }} {{ swapfile }}
     args:
-      creates: {{ swapfile }}
+      creates: '{{ swapfile }}'
     when: swap_found is failed
 
   - name: Format swapfile
@@ -24,7 +24,7 @@
 
   - name: Set permissions for swapfile
     file:
-      path: {{ swapfile }}
+      path: '{{ swapfile }}'
       owner: root
       group: root
       mode: 0600
@@ -34,11 +34,11 @@
     when: swap_found is failed
 
   - name: Put the swapfile into /etc/fstab
-    mount:
+    ansible.posix.mount:
       name: swap
-      src: {{ swapfile }}
+      src: '{{ swapfile }}'
       fstype: swap
       opts: sw
-      passno: 0
-      dump: 0
-      tate: present
+      passno: "0"
+      dump: "0"
+      state: present
