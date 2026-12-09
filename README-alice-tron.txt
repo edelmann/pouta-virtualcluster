@@ -11,6 +11,9 @@ Alice-tron lives on pouta.csc.fi (https://docs.csc.fi/cloud/pouta/). It consists
 All nodes currently uses Almalinux.  The default user created by Pouta on all
 of the nodes is therefore also called 'almalinux'.
 
+For the time being, only IPv4 is supported. In the future, once IPv6 is being
+supported by cPouta, it should be enabled also on alice-tron.
+
 
 Logging in
 ----------
