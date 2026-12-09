@@ -87,7 +87,7 @@
       state: directory
 
   - name: Copy a sample group_vars/all.yml file
-    tamplate:
+    template:
       src: all.yml.j2
       dest:  ~/alice-cluster/group_vars/all.yml
       mode: 0600
