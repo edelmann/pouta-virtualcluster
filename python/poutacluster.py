@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 """
 Poutacluster - helper script to set up an ALICE cluster in pouta.csc.fi
