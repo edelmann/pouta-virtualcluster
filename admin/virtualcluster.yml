@@ -56,7 +56,7 @@
   - name: Clone the pouta-virtualcluster git repo
     ansible.builtin.git:
       repo: https://github.com/edelmann/pouta-virtualcluster.git
-      dest: "~{{ remoteuser }}-user/pouta-virtualcluster"
+      dest: "~{{ remoteuser }}/pouta-virtualcluster"
       update: no
 
   - name: Create a ~/bin
