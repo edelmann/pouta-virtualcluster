@@ -57,4 +57,4 @@
       notify: reboot
 
   handlers:
-    - include: roles/common/handlers/main.yml
+    - import_tasks: roles/common/handlers/main.yml

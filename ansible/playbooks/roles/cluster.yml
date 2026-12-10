@@ -4,7 +4,7 @@
   become: yes
   tasks:
 
-    - include: common/tasks/nfs.yml
+    - include_tasks: common/tasks/nfs.yml
 
     - name: format shared data
       filesystem: fstype=ext4 dev={{ shared_data_device }} opts="-L shared"
@@ -45,14 +45,12 @@
       lineinfile: name=/etc/pdsh/rcmd_default create=yes line='ssh' state=present
 
   handlers:
-    - include: common/handlers/main.yml
+    - import_tasks: common/handlers/main.yml
 
 - hosts: cluster_master:cluster_slave
   name: Common cluster preparation
   become: yes
   tasks:
-    # Do we really need the iptables stuff? Isn't that what the security groups are for?
-    #- include: common/tasks/iptables.yml trusted_hosts="{{ groups.all }}" default_accept=1
 
     - name: make sure local_data_dir exists
       file:
@@ -78,12 +76,14 @@
         mode: 0777
 
   handlers:
-    - include: common/handlers/main.yml
+    - import_tasks: common/handlers/main.yml
 
 - hosts: cluster_slave
   name: Cluster slave preparation
   become: yes
   tasks:
-    #- include: common/tasks/nfs-clients.yml nfsserver="{{ groups.cluster_master[0] }}" nfspath=/home nfsmount=/home
-    - include: common/tasks/nfs-clients.yml nfsserver="{{ groups.cluster_master[0] }}" nfspath={{ shared_data_dir }}
-               nfsmount={{ shared_data_dir }}
+    - include_tasks: common/tasks/nfs-clients.yml
+      vars:
+        nfsserver: "{{ groups.cluster_master[0] }}"
+        nfspath: "{{ shared_data_dir }}"
+        nfsmount: "{{ shared_data_dir }}"
