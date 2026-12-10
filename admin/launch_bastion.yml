@@ -1,11 +1,11 @@
 ---
-- name: launch a bastion host
+- name: launch a admin host
   hosts: localhost
   connection: local
 
   tasks:
 
-  - name: Create bastion security group
+  - name: Create an admin security group
     os_security_group: name=bastion
 
   - name: Add rule to security group to all ssh from everywhere
@@ -25,7 +25,7 @@
       remote_ip_prefix: 192.168.0.0/16
 
 
-  - name: Create the Bastion
+  - name: Create the admin node
     register: bastion_result
     os_server:
       name: admin
@@ -46,7 +46,7 @@
     set_fact:
       addresses: "{{ bastion_result.server.addresses[project] }}"
 
-  - name: Store the auto-allocated floating IP address for Bastion
+  - name: Store the auto-allocated floating IP address for the admin node
     set_fact:
       bastion_floating_ip: "{{ item.addr }}"
     when: item['OS-EXT-IPS:type'] == "floating"
@@ -62,7 +62,7 @@
     debug:
       var: bastion_floating_ip
 
-  - name: Add bastion host to inventory
+  - name: Add the admin node to inventory
     add_host:
       name: admin
       ansible_ssh_host: "{{ bastion_floating_ip }}"
