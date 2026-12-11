@@ -21,6 +21,13 @@
       notify:
         - restart nfsd
         #- restart nfs-kernel-server
+        #
+
+#    - name: Setup a python -> python3 link
+#      ansible.builtin.file:
+#        src: /usr/bin/python3
+#        dest: /usr/bin/python
+#        state: link
 
     - name: export shared data
       nfsexport:

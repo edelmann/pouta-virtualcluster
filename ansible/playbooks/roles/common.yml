@@ -14,4 +14,4 @@
         hosts: "{{ groups.all }}"
 
   handlers:
-    - include_tasks: common/handlers/main.yml
+    - import_tasks: common/handlers/main.yml
