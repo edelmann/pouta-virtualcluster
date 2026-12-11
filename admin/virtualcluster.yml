@@ -17,6 +17,7 @@
         - openssh-clients
         - ansible
         - python3-pip
+        - kitty-terminfo
 
   - name: Install the Openstack client and other python packages
     ansible.builtin.pip:
